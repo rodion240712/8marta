@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>С 8 Марта, мамочка! 🌷</title>
+    <style>
+        /* Подключаем красивый шрифт */
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Montserrat:wght@300;400;600&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(145deg, #ffd1e6 0%, #ffb3c6 50%, #ff9eb5 100%);
+            font-family: 'Montserrat', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Падающие лепестки (анимация) */
+        .petal {
+            position: absolute;
+            top: -10%;
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 150% 0 150% 0;
+            width: 20px;
+            height: 25px;
+            transform: rotate(45deg);
+            opacity: 0.7;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(0) rotate(45deg); opacity: 0.9; }
+            100% { transform: translateY(100vh) rotate(225deg); opacity: 0.2; }
+        }
+
+        /* Плавающие сердечки */
+        .heart-float {
+            position: absolute;
+            color: rgba(255, 255, 255, 0.3);
+            font-size: 40px;
+            user-select: none;
+            z-index: 0;
+            animation: float 6s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-30px); }
+            100% { transform: translateY(0px); }
+        }
+
+        /* Главный контейнер с эффектом стекла */
+        .glass-container {
+            max-width: 1300px;
+            width: 100%;
+            background: rgba(255, 245, 250, 0.4);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 60px 60px 40px 40px;
+            box-shadow: 0 25px 50px -8px rgba(199, 21, 98, 0.3), inset 0 0 0 1px rgba(255, 255, 255, 0.7);
+            padding: 40px 40px 50px;
+            z-index: 10;
+            border: 1px solid rgba(255, 255, 255, 0.6);
+        }
+
+        /* Шапка с заголовком */
+        .title-section {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .title-section h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(3rem, 10vw, 5.5rem);
+            font-weight: 900;
+            background: linear-gradient(135deg, #b6406e, #d83060, #ff8a9f);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 2px 2px 10px rgba(255, 255, 255, 0.5);
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+
+        .title-section .sub {
+            font-size: 1.8rem;
+            font-weight: 300;
+            color: #861f41;
+            background: rgba(255, 255, 255, 0.4);
+            display: inline-block;
+            padding: 0.5rem 2.5rem;
+            border-radius: 100px;
+            backdrop-filter: blur(5px);
+            border: 1px solid white;
+            box-shadow: 0 4px 10px rgba(255, 192, 203, 0.5);
+        }
+
+        /* Поздравительный текст */
+        .message-box {
+            background: rgba(255, 220, 235, 0.7);
+            backdrop-filter: blur(6px);
+            padding: 30px 40px;
+            border-radius: 70px 20px 70px 20px;
+            max-width: 800px;
+            margin: 0 auto 50px auto;
+            text-align: center;
+            border: 2px solid white;
+            box-shadow: 0 20px 30px rgba(255, 105, 180, 0.3);
+        }
+
+        .message-box p {
+            font-size: 1.5rem;
+            line-height: 1.6;
+            color: #5e2a42;
+            font-weight: 500;
+        }
+
+        .message-box strong {
+            color: #bd2c5b;
+            font-weight: 900;
+            font-size: 1.8rem;
+        }
+
+        /* Сетка для фотографий (окошки) */
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .photo-card {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(10px);
+            border-radius: 40px 40px 30px 30px;
+            padding: 20px 20px 25px;
+            box-shadow: 0 20px 30px rgba(150, 40, 80, 0.2);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .photo-card:hover {
+            transform: scale(1.03) translateY(-10px);
+            background: rgba(255, 240, 245, 0.9);
+            box-shadow: 0 30px 40px rgba(200, 30, 100, 0.3);
+        }
+
+        /* Само окошко для фото (пустое) */
+        .photo-frame {
+            width: 100%;
+            aspect-ratio: 1 / 1.2; /* Немного вытянутые, как полароид */
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 30px;
+            border: 4px dashed #ff96b9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            margin-bottom: 15px;
+            box-shadow: inset 0 0 30px rgba(255, 255, 255, 0.8);
+        }
+
+        /* Иконка-подсказка внутри рамки */
+        .photo-frame::before {
+            content: "✨";
+            font-size: 3rem;
+            opacity: 0.6;
+            color: #e8436e;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(2px);
+        }
+
+        /* Если вставить фото, иконка пропадет, но картинка будет видна */
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .photo-frame:has(img)::before {
+            display: none;
+        }
+
+        .photo-card p {
+            font-size: 1.2rem;
+            color: #9f3e5c;
+            font-weight: 600;
+            background: rgba(255, 255, 255, 0.5);
+            padding: 8px 20px;
+            border-radius: 50px;
+            border: 1px solid white;
+        }
+
+        /* Красивая кнопка-поздравление */
+        .footer-note {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .flower-button {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(8px);
+            border: 2px solid white;
+            border-radius: 100px;
+            padding: 18px 50px;
+            font-size: 2rem;
+            font-weight: 700;
+            color: #a1355b;
+            box-shadow: 0 10px 30px #ffb6c1;
+            transition: 0.2s;
+            cursor: default; /* Не кнопка, а просто красивый текст */
+        }
+
+        .flower-button span {
+            display: inline-block;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(10deg); }
+            75% { transform: rotate(-10deg); }
+        }
+
+        /* Адаптация под телефон */
+        @media (max-width: 900px) {
+            .photo-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 500px) {
+            .glass-container {
+                padding: 20px;
+            }
+            .photo-grid {
+                grid-template-columns: 1fr;
+            }
+            .message-box p {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Падающие лепестки (создаются через JS) -->
+    <div id="petals-container"></div>
+
+    <!-- Плавающие сердечки -->
+    <div class="heart-float" style="top: 10%; left: 5%;">🌸</div>
+    <div class="heart-float" style="top: 70%; left: 90%; font-size: 60px;">🌷</div>
+    <div class="heart-float" style="top: 20%; left: 85%;">💗</div>
+    <div class="heart-float" style="top: 80%; left: 10%;">🌹</div>
+    <div class="heart-float" style="top: 40%; left: 15%; font-size: 50px;">💖</div>
+    <div class="heart-float" style="top: 85%; left: 70%;">🌸</div>
+
+    <!-- Основной контент -->
+    <div class="glass-container">
+        <div class="title-section">
+            <h1>С 8 Марта, мама!</h1>
+            <div class="sub">🌷 Самая красивая и любимая 🌷</div>
+        </div>
+
+        <!-- Теплые слова -->
+        <div class="message-box">
+            <p>
+                <strong>Мамочка,</strong> <br>
+                с праздником весны! Ты — мой главный человек, моя поддержка и мое вдохновение.
+                Пусть каждый день дарит тебе улыбки, цветы и тепло. Я так тебя люблю! 💐
+            </p>
+        </div>
+
+        <!-- Окошки для фото (4 штуки) -->
+        <div class="photo-grid">
+            <!-- Окошко 1 -->
+            <div class="photo-card">
+                <div class="photo-frame">
+                    <!-- СЮДА ВСТАВЬ ФОТО: вместо # пропиши путь к фото, например images/mama1.jpg -->
+                    <img src="image.png" alt="Фото мамы 1" style="display: none;" onerror="this.style.display='none'; this.parentNode.classList.add('empty');">
+                </div>
+                <p>🌺 Моя мама</p>
+            </div>
+
+            <!-- Окошко 2 -->
+            <div class="photo-card">
+                <div class="photo-frame">
+                    <!-- СЮДА ВСТАВЬ ФОТО -->
+                    <img src="image copy.png" alt="Фото мамы 2" style="display: none;" onerror="this.style.display='none';">
+                </div>
+                <p>✨ Счастливый миг</p>
+            </div>
+
+            <!-- Окошко 3 -->
+            <div class="photo-card">
+                <div class="photo-frame">
+                    <!-- СЮДА ВСТАВЬ ФОТО -->
+                    <img src="image copy 2.png" alt="Фото мамы 3" style="display: none;" onerror="this.style.display='none';">
+                </div>
+                <p>🌸 Нежность</p>
+            </div>
+
+            <!-- Окошко 4 -->
+            <div class="photo-card">
+                <div class="photo-frame">
+                    <!-- СЮДА ВСТАВЬ ФОТО -->
+                    <img src="image copy 3.png" alt="" style="display: none;" onerror="this.style.display='none';">
+                </div>
+                <p>💕 Love</p>
+            </div>
+        </div>
+
+        <!-- Финальный аккорд -->
+        <div class="footer-note">
+            <div class="flower-button">
+                <span>🌷</span> С любовью навеки <span>🌷</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Скрипт для падающих лепестков (красивая мелочь)
+        function createPetal() {
+            const container = document.getElementById('petals-container');
+            if (!container) return;
+
+            const petal = document.createElement('div');
+            petal.classList.add('petal');
+
+            // Случайный размер
+            const size = Math.random() * 20 + 15;
+            petal.style.width = size + 'px';
+            petal.style.height = (size * 1.2) + 'px';
+
+            // Случайная позиция слева
+            petal.style.left = Math.random() * 100 + '%';
+            // Случайная прозрачность
+            petal.style.background = `rgba(255, 210, 230, ${Math.random() * 0.6 + 0.2})`;
+
+            // Длительность падения
+            const duration = Math.random() * 5 + 5;
+            petal.style.animation = `fall ${duration}s linear infinite`;
+            petal.style.animationDelay = Math.random() * 5 + 's';
+
+            container.appendChild(petal);
+
+            // Удаляем, чтобы не засорять (но можно и оставить, они бесконечные)
+            setTimeout(() => {
+                petal.remove();
+            }, duration * 1000);
+        }
+
+        // Создаем несколько лепестков при загрузке
+        setInterval(createPetal, 300);
+        for (let i = 0; i < 15; i++) {
+            setTimeout(createPetal, i * 200);
+        }
+
+        // Маленький трюк: чтобы фото отображались (просто убираем костыль onerror)
+        // Если фото нет — будет показываться иконка. Если фото есть — покажется фото.
+        document.querySelectorAll('.photo-frame img').forEach(img => {
+            img.style.display = 'block'; // по умолчанию скрыто, пока не загрузится
+            img.onerror = function() {
+                this.style.display = 'none'; // если ошибка загрузки — скрываем
+            };
+            img.onload = function() {
+                this.style.display = 'block'; // если загрузилось — показываем
+            };
+        });
+    </script>
+</body>
+</html>
